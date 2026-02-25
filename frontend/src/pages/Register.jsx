@@ -16,7 +16,7 @@ const RegisterPage = () => {
       body: JSON.stringify(formData),
     });
     const data = await response.json();
-    if (response.ok) {
+    if (response.ok){
       alert("Registered successfully!");
       window.location.href = "/login";
     } else {

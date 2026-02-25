@@ -10,11 +10,11 @@ const Login = () => {
     e.preventDefault();
     const response = await fetch(`${BACKEND_URL}/login`, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ grant_type: "password", email: formData.email, password: formData.password }),
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: new URLSearchParams({grant_type: "password", email: formData.email, password: formData.password})
     });
     const data = await response.json();
-    if (response.ok) {
+    if (response.ok){
       localStorage.setItem("token", data.access_token);
       localStorage.setItem("role", data.role);
       localStorage.setItem("user_id", data.user_id);
@@ -58,4 +58,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Login;  
